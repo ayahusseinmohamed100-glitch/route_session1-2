@@ -168,14 +168,14 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   String lhs = '';
   String operator = '';
-  // String rhs = '';
+  String rhs = '';
   void onOperatorClicked(String clickedOperator) {
     if (operator.isEmpty) {
       lhs = result;
       // operator = clickedOperator;
       // result = '';
     } else {
-      String rhs = result;
+      rhs = result;
       lhs = calculate(lhs, operator, rhs);
       // operator = clickedOperator;
       // result = '';
@@ -186,7 +186,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   }
 
   void onEqualClick(String text) {
-    String rhs = result;
+    // String rhs = result;
+    rhs = result;
+
     result = calculate(lhs, operator, rhs);
     lhs = '';
     operator = '';
@@ -203,7 +205,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
 
   void onClearClick(String text) {
     result = '';
-    String rhs = '';
+    rhs = '';
     operator = '';
     setState(() {});
   }
